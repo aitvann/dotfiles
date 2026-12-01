@@ -4,11 +4,11 @@
 }:
 vimUtils.buildVimPlugin {
   pname = "fzf-lua-frecency";
-  version = "2026-01-25";
+  version = "2026-11-14";
   src = fetchgit {
     url = "https://github.com/elanmed/fzf-lua-frecency.nvim";
-    rev = "5726403e132fe8699d670c7ef8d59dbed887b4e6";
-    sha256 = "sha256-VUH5DFjk026IyIs9uOZp7+YW+k1xFdH8w9rCUe+fln0=";
+    rev = "8bc61658653d2e74cf7d7fb0e12cb09f42d4aeeb";
+    sha256 = "sha256-k15lDiOKLoC04KATNa9g+04+Q9IXMW9OrwTThM6AEVs=";
   };
   meta.homepage = "https://github.com/elanmed/fzf-lua-frecency.nvim";
 }

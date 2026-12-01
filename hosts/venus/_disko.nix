@@ -1,4 +1,20 @@
-{
+let
+  # udev can create the /dev/disk/by-partlabel/<label> symlink a moment
+  # AFTER disko's `partprobe` + `udevadm trigger` + `udevadm settle` return
+  # (known race, see https://github.com/nix-community/disko/issue/739). Wait for the device
+  # node to actually appear before mkfs runs, so the deploy stays a single
+  # command with no manual SSH intervention.
+  waitForDevice = ''
+    for i in $(seq 1 60); do
+      [ -e "$device" ] && break
+      sleep 1
+    done
+    if [ ! -e "$device" ]; then
+      echo "ERROR: $device never appeared (udev not creating by-partlabel symlink?)" >&2
+      exit 1
+    fi
+  '';
+in {
   disko.devices = {
     disk = {
       master = {
@@ -24,6 +40,7 @@
                 # Use `ESP` instead of `NIXBOOT` to be compatible with
                 # Cloud Init image: https://github.com/Mo0nbase/nix-danbo
                 extraArgs = ["-nNIXBOOT"];
+                preCreateHook = waitForDevice;
               };
             };
             root = {
@@ -35,6 +52,7 @@
                 # Use `nixos` instead of `NIXROOT` to be compatible with
                 # Cloud Init image: https://github.com/Mo0nbase/nix-danbo
                 extraArgs = ["-L NIXROOT"];
+                preCreateHook = waitForDevice;
               };
             };
           };

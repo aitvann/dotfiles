@@ -10,7 +10,7 @@
 }:
 buildNpmPackage rec {
   pname = "docs-mcp-server";
-  version = "3.3.0";
+  version = "3.5.0";
 
   src = fetchgit {
     url = "https://github.com/arabold/docs-mcp-server";

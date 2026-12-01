@@ -28,12 +28,6 @@ in {
       stowfulZsh
     ];
 
-    nixpkgs.overlays = [
-      (final: prev: {
-        zsh-fast-syntax-highlighting = final.callPackage ./plugins/zsh-fast-syntax-highlighting.pkg.nix {};
-      })
-    ];
-
     nixpkgs.allowedUnfreePackages = lib.optionals config.nixpkgs.allowSomeUnfree [
       "zsh-abbr"
     ];
@@ -43,11 +37,11 @@ in {
       plugins = with pkgs;
         [
           zsh-defer
-          zsh-fast-syntax-highlighting
+          (util.zsh-plugin-w-path zsh-fast-syntax-highlighting "share/zsh/plugins/")
           # Breaks `select-word-style`, does not worth it
           # (util.zsh-plugin-w-path zsh-autopair "share/zsh/")
           zsh-fzf-tab
-          zsh-autosuggestions
+          (util.zsh-plugin-w-path zsh-autosuggestions "share/zsh/plugins/")
           pkgs.master.zsh-autocomplete
         ]
         ++ (lib.optionals config.nixpkgs.allowSomeUnfree [

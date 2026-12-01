@@ -29,10 +29,6 @@
     ];
 
     home.packages = with pkgs; [
-      # Db
-      clickhouse
-      postgresql_14
-
       dbeaver-bin
 
       # Network

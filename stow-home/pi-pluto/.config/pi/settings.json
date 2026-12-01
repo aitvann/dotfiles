@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.1.0",
+  "lastChangelogVersion": "1.6.1",
   "theme": "dark",
   "defaultProvider": "llama-swap",
   "defaultModel": "Qwen3.8-27B-VRAM-WISE:Coding",
@@ -23,5 +23,12 @@
       "skills": ["!council-mode"]
     }
   ],
-  "subagents": { "disableBuiltins": true }
+  "subagents": {
+    "disableBuiltins": true
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"https://github.com/sting8k/pi-vcc\",\"scope\":\"user\"}": "0.12.1",
+    "{\"source\":\"https://github.com/nicobailon/pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+  }
 }
+

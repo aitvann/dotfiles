@@ -105,6 +105,8 @@ text/x-c++src=nvim.desktop
 text/x-makefile=nvim.desktop
 inode/directory=nnn.desktop
 x-directory/normal=nnn.desktop
+x-scheme-handler/ton=org.telegram.desktop.desktop
 
 [Added Associations]
 x-scheme-handler/tonsite=org.telegram.desktop.desktop;
+x-scheme-handler/ton=org.telegram.desktop.desktop;

@@ -13,6 +13,13 @@
   }: {
     imports = with config'.modules.nixos; [stowfulAcme];
 
+    nixpkgs.overlays = [
+      (final: prev: {
+        # HACK: until upstream adds support for versions ^5.0.0
+        lego = pkgs.multiverse.versions.lego."4.35.2";
+      })
+    ];
+
     boot.loader.grub.enable = true;
     boot.loader.grub.efiSupport = false;
     boot.loader.grub.efiInstallAsRemovable = false;

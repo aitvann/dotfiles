@@ -23,7 +23,6 @@
           prev.vimPlugins
           // {
             repeatable-move-nvim = final.callPackage ./plugins/repeatable-move-nvim.pkg.nix {};
-            tiny-cmdline-nvim = final.callPackage ./plugins/tiny-cmdline-nvim.pkg.nix {};
             fzf-lua-frecency = final.callPackage ./plugins/fzf-lua-frecency.pkg.nix {};
             winresize-nvim = final.callPackage ./plugins/winresize-nvim.pkg.nix {};
             nnn-nvim = final.callPackage ./plugins/nnn-nvim.pkg.nix {};

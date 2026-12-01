@@ -7,7 +7,7 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "cratesio-mcp";
-  version = "0.4.1";
+  version = "0.6.1";
 
   src = fetchgit {
     url = "https://github.com/joshrotenberg/cratesio-mcp";
