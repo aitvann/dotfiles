@@ -1,6 +1,6 @@
 {
   lib,
-  fetchFromGitHub,
+  fetchgit,
   buildNpmPackage,
   nodejs_22,
   makeWrapper,
@@ -12,9 +12,8 @@ buildNpmPackage rec {
   pname = "docs-mcp-server";
   version = "3.3.0";
 
-  src = fetchFromGitHub {
-    owner = "arabold";
-    repo = "docs-mcp-server";
+  src = fetchgit {
+    url = "https://github.com/arabold/docs-mcp-server";
     rev = "v${version}";
     hash = "sha256-Al5sSypP3rw96Q4lwkscOkZ4rygRaII79SQu6byEQKw=";
   };

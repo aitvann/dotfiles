@@ -62,9 +62,8 @@
         finalAttrs: prevAttrs: rec {
           version = "master-920-2f88688";
 
-          src = prev.fetchFromGitHub {
-            owner = "leejet";
-            repo = "stable-diffusion.cpp";
+          src = prev.fetchgit {
+            url = "https://github.com/leejet/stable-diffusion.cpp";
             tag = version;
             hash = "sha256-TkPBSL0DBIYP4fSFXGaV/zHsswic4LbniK/Ug+fl7Hw";
             fetchSubmodules = true;

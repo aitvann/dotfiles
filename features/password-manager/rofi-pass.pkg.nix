@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchgit,
   makeBinaryWrapper,
   unstableGitUpdater,
   coreutils,
@@ -32,9 +32,8 @@ assert lib.assertOneOf "backend" backend [
     pname = "rofi-pass";
     version = "2.0.2-unstable-2024-06-16";
 
-    src = fetchFromGitHub {
-      owner = "carnager";
-      repo = "rofi-pass";
+    src = fetchgit {
+      url = "https://github.com/carnager/rofi-pass";
       rev = "37c4c862deb133a85b7d72989acfdbd2ef16b8ad";
       hash = "sha256-1lPNj47vTPLBK7mVm+PngV8C/ZsjJ2EN4ffXGU2TlQo=";
     };

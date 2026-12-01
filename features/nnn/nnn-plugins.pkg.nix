@@ -2,19 +2,18 @@
   stdenv,
   nnn,
   lib,
-  fetchFromGitHub,
+  fetchgit,
 }: let
   version = nnn.version;
   makePluginWithPath = name: path:
     stdenv.mkDerivation {
       pname = "${name}";
       inherit version;
-      src = fetchFromGitHub {
-        owner = "jarun";
-        repo = "nnn";
+      src = fetchgit {
+        url = "https://github.com/jarun/nnn";
         rev = "v${version}";
         sparseCheckout = ["plugins"];
-        hash = "sha256-g19uI36HyzTF2YUQKFP4DE2ZBsArGryVHhX79Y0XzhU=";
+        hash = "sha256-JO9rVxoHyfkR9cWSOR2fvUGSUA88N1XsE9KAk+dVJK0=";
       };
       dontUnpack = true;
 

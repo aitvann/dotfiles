@@ -1,6 +1,6 @@
 {
   rustPlatform,
-  fetchFromGitHub,
+  fetchgit,
   pkg-config,
   openssl,
   lib,
@@ -9,9 +9,8 @@ rustPlatform.buildRustPackage rec {
   pname = "cratesio-mcp";
   version = "0.4.1";
 
-  src = fetchFromGitHub {
-    owner = "joshrotenberg";
-    repo = "cratesio-mcp";
+  src = fetchgit {
+    url = "https://github.com/joshrotenberg/cratesio-mcp";
     rev = "v${version}";
     sha256 = "sha256-LgMGmbuay4Nx/qetKsBnrE7B13MTc6hwYponpzSHayk=";
   };
