@@ -38,6 +38,19 @@
         options.onlink = "";
       }
     ];
+    networking.interfaces.eth0.ipv6.addresses = [
+      {
+        address = "2a12:89c0:3:13::1";
+        prefixLength = 64;
+      }
+    ];
+    networking.interfaces.eth0.ipv6.routes = [
+      {
+        address = "::";
+        prefixLength = 0;
+        via = "fe80::1";
+      }
+    ];
     networking.nameservers = ["8.8.8.8"];
 
     # https://github.com/NixOS/nix/issues/2127#issuecomment-1465191608
