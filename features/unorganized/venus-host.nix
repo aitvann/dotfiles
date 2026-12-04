@@ -13,28 +13,28 @@
   }: {
     imports = with config'.modules.nixos; [stowfulAcme];
 
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
+    boot.loader.grub.enable = true;
+    boot.loader.grub.efiSupport = false;
+    boot.loader.grub.efiInstallAsRemovable = false;
+    boot.loader.grub.devices = ["nodev"];
     # NOTE: Trying to use systemd-boot on every host.
-    # Below is the configureation that the host was first deployd with
-    # boot.loader.grub.enable = true;
-    # boot.loader.grub.efiSupport = false;
-    # boot.loader.grub.efiInstallAsRemovable = false;
-    # boot.loader.grub.devices = ["nodev"];
+    # But the host is unbootable this way
+    # boot.loader.systemd-boot.enable = true;
+    # boot.loader.efi.canTouchEfiVariables = true;
 
     networking.useDHCP = false;
     networking.interfaces.eth0.ipv4.addresses = [
       {
-        address = "78.17.212.29";
+        address = "78.17.72.82";
         prefixLength = 32;
       }
     ];
-    # networking.defaultGateway = "78.17.212.1";
+    # networking.defaultGateway = "78.17.72.1";
     networking.interfaces.eth0.ipv4.routes = [
       {
         address = "0.0.0.0";
         prefixLength = 0;
-        via = "78.17.212.1";
+        via = "78.17.72.1";
         options.onlink = "";
       }
     ];
