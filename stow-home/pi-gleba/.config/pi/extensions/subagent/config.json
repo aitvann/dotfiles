@@ -1,5 +1,7 @@
 {
   "disabledFeatures": ["watchdog"],
   "asyncByDefault": true,
-  "globalConcurrencyLimit": 1
+  "globalConcurrencyLimit": 1,
+  "needsAttentionAfterMs": 300000,
+  "timeoutMs": 3600000
 }
