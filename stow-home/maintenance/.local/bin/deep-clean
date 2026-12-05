@@ -1,20 +1,19 @@
 #! /bin/sh
 
-deep_clean_docker() {(
+deep_clean_docker() { (
     docker container prune -f
     docker volume prune -f
     docker image prune -af
-)}
+); }
 
-deep_clean_cargo() {(
+deep_clean_cargo() { (
     rm -rf \
-        ${CARGO_HOME}/shared-target \
         ${CARGO_HOME}/git/db \
         ${CARGO_HOME}/git/checkouts \
         ${CARGO_HOME}/registry/index \
         ${CARGO_HOME}/registry/cache \
         ${CARGO_HOME}/registry/src
-)}
+); }
 
 # deep_clean_nix() {(
 #     nix-collect-garbage -d
@@ -23,7 +22,7 @@ deep_clean_cargo() {(
 #     nix store optimise
 # )}
 
-sudo_deep_clean_nix() {(
+sudo_deep_clean_nix() { (
     find ~/code -type d -name '.direnv' -print -execdir rm -fr .direnv \;
     find ~/work -type d -name '.direnv' -print -execdir rm -fr .direnv \;
 
@@ -32,7 +31,7 @@ sudo_deep_clean_nix() {(
     nix profile wipe-history
     nix store gc
     nix store optimise
-)}
+); }
 
 # a handy way to enter sudo password
 sudo echo "Cleaning everything !"
