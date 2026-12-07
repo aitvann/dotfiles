@@ -10,11 +10,11 @@
       "command": "docs-mcp-server",
       "description": "Search and read library documentation for any prgramming language.",
       "toolExposure": {
-        "list_libraries": "codemode",
-        "find_version": "codemode",
-        "search_docs": "codemode",
-        "list_pages": "codemode",
-        "read_page": "codemode",
+        "list_libraries": "direct",
+        "find_version": "direct",
+        "search_docs": "direct",
+        "list_pages": "direct",
+        "read_page": "direct",
 
         "scrape_docs": "hidden",
         "refresh_version": "hidden",
@@ -29,14 +29,14 @@
       "enabled": false,
       "command": "cratesio-mcp",
       "toolExposure": {
-        "search_crates": "codemode",
-        "get_categories": "codemode",
-        "get_category": "codemode",
-        "get_keywords": "codemode",
-        "get_keyword": "codemode",
-        "get_crate_info": "codemode",
-        "get_dependencies": "codemode",
-        "get_reverse_dependencies": "codemode",
+        "search_crates": "direct",
+        "get_categories": "direct",
+        "get_category": "direct",
+        "get_keywords": "direct",
+        "get_keyword": "direct",
+        "get_crate_info": "direct",
+        "get_dependencies": "direct",
+        "get_reverse_dependencies": "direct",
 
         "get_crate_versions": "hidden",
         "get_crate_version": "hidden",
@@ -62,7 +62,7 @@
       }
     },
     "context7": {
-      "enabled": true,
+      "enabled": false,
       "url": "https://mcp.context7.com/mcp"
     },
     "context7-auth": {

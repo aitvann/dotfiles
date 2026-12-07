@@ -5,7 +5,7 @@
   "defaultModel": "Qwen3.8-27B-VRAM-WISE:Coding",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "low",
-  "tuiMode": "regular",
+  "tuiMode": "fullscreen",
   "enableInstallTelemetry": false,
   "enableAnalytics": false,
   "httpIdleTimeoutMs": 600000,
@@ -27,7 +27,8 @@
     "disableBuiltins": true
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"https://github.com/sting8k/pi-vcc\",\"scope\":\"user\"}": "0.12.1",
+    "{\"source\":\"https://github.com/sting8k/pi-vcc\",\"scope\":\"user\"}": "0.13.0",
     "{\"source\":\"https://github.com/nicobailon/pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   }
 }
+
