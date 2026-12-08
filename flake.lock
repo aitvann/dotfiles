@@ -1255,11 +1255,11 @@
         "zapret-flowseal": "zapret-flowseal"
       },
       "locked": {
-        "lastModified": 1794339294,
-        "narHash": "sha256-SFwTuzhW80zahztrqy0F/Bprdjr5X++tWNUemlwdikA=",
+        "lastModified": 1796467136,
+        "narHash": "sha256-zbNlfkp6A+0yUnhQeGD5mOzPiCqEathiar5gfy8FKE8=",
         "owner": "kartavkun",
         "repo": "zapret-discord-youtube",
-        "rev": "9f475b3d6183e820b3d1c852896f3a14b38f4205",
+        "rev": "b388ef00f2a74f7d25bc8b35b33f611727038472",
         "type": "github"
       },
       "original": {
@@ -1271,11 +1271,11 @@
     "zapret-flowseal": {
       "flake": false,
       "locked": {
-        "lastModified": 1796107610,
-        "narHash": "sha256-AoWyAbWbLfd/ZHzb4GGl6MlQbxMiT3vO9W4tKw59rv4=",
+        "lastModified": 1795846956,
+        "narHash": "sha256-sTBg7Z8T/byECStN6/ig5dmdG3Ou5AJ9eQwNsU4tnag=",
         "owner": "Flowseal",
         "repo": "zapret-discord-youtube",
-        "rev": "7ae24b4cb97b25bdeea8ddd20c5abeae1dab0dda",
+        "rev": "d65f224cba6017aac321737dfc7d9e5b77663890",
         "type": "github"
       },
       "original": {
