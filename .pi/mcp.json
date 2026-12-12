@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "docs-mcp-server": { "enabled": true }
+  }
+}

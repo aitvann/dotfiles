@@ -1,0 +1,11 @@
+#! /usr/bin/env sh
+#
+# Description: updates (re-scrapes) documentation relevant to this repository.
+#
+# Documentation is available with docs_mcp_server MCP server.
+
+# NixOS Dendritic Design with flake-parts
+docs-mcp-server scrape dendritc_pattern https://github.com/Doc-Steve/dendritic-design-with-flake-parts/wiki --replace
+
+# NixOS Flake Parts framework
+docs-mcp-server scrape flake-parts https://flake.parts/ --replace
