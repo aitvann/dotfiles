@@ -87,6 +87,10 @@
             export IMPURITY_PATH="$PWD"
           '';
 
+          OPENAI_API_BASE = "http://localhost:11434/v1";
+          OPENAI_API_KEY = "none";
+          DOCS_MCP_EMBEDDING_MODEL = "EmbeddingGemma-2-VRAM-IGPU";
+
           buildInputs = with pkgs; [
             # Tools
             nixos-anywhere
