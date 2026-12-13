@@ -24,6 +24,18 @@
             "xhigh": "xhigh",
             "max": null
           }
+        },
+        "Qwen4-35b-A3B-RAM-WISE:Coding": {
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          }
         }
       }
     }

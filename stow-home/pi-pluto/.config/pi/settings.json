@@ -2,7 +2,7 @@
   "lastChangelogVersion": "1.6.1",
   "theme": "dark",
   "defaultProvider": "llama-swap",
-  "defaultModel": "Qwen3.8-27B-VRAM-WISE:Coding",
+  "defaultModel": "Qwen4-35b-A3B-RAM-WISE:Coding",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "low",
   "tuiMode": "fullscreen",

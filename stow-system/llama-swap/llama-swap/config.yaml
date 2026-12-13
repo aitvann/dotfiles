@@ -61,6 +61,19 @@ macros:
       --spec-draft-n-max 3
       --spec-draft-sampling probabilistic
 
+  "rstrata-base": >
+    rustingstrata serve
+      --addr 127.0.0.1:${PORT}
+
+      --cache-ram 0
+      --vram-margin 0
+
+  "qwen4-base": >
+    ${rstrata-base}
+      # chat only
+      # -n 131072
+      --reasoning-effort low
+
   "sd-base": >
     sd-server
       --listen-port ${PORT}
@@ -78,7 +91,7 @@ x-gemma4-params: &gemma4-params
         enable_thinking: false
 
 # https://unsloth.ai/docs/models/qwen3.6#thinking-mode
-x-qwen3-8-params: &qwen3-8-params
+x-qwen-params: &qwen-params
   capabilities:
     tools: true
 
@@ -86,7 +99,12 @@ x-qwen3-8-params: &qwen3-8-params
     output_length: 65536
     reasoning:
       format: qwen3.8
-      levels: [low, medium, xhigh]
+      # Common among Qwen4 and Qwen3.8
+      levels: [off, low, xhigh]
+      # Qwen4
+      # levels: [off, low, high, xhigh]
+      # Qwen3.8
+      # levels: [off, low, medium, xhigh]
 
   filters:
     setParams:
@@ -236,7 +254,7 @@ models:
       --cache-type-v q4_0
       --parallel 2
       --mmproj /var/lib/models/mmproj-Qwen3.8-27B-f16.gguf
-    <<: *qwen3-8-params
+    <<: *qwen-params
 
   "Qwen3.8-27B-VRAM-WISE":
     descriptions:
@@ -254,7 +272,7 @@ models:
       --cache-type-k q8_0
       --cache-type-v q5_0
       --parallel 1
-    <<: *qwen3-8-params
+    <<: *qwen-params
 
   "Qwen3.8-27B-VRAM-UNCENSORED":
     unlisted: true
@@ -274,7 +292,7 @@ models:
       --cache-type-v q4_0
       --parallel 4
       --mmproj /var/lib/models/mmproj-Qwen3.8-27B-f16.gguf
-    <<: *qwen3-8-params
+    <<: *qwen-params
 
   "Qwen3.8-27B-RAM":
     descriptions:
@@ -290,9 +308,39 @@ models:
       --cache-type-k q8_0
       --cache-type-v q8_0
       --parallel 4
-    <<: *qwen3-8-params
+    <<: *qwen-params
 
-  # TODO: Try Strata: https://github.com/Niko1221/Strata
+  # --------------------------------------------------------------------------------
+  # Qwen4 35B A3B
+  # --------------------------------------------------------------------------------
+
+  "Qwen4-35b-A3B-RAM-WISE":
+    descriptions:
+      The model does not fit into VRAM.
+      Good for agentic coding coding.
+    macros:
+      ctx-size: 131072
+    capabilities:
+      context: ${ctx-size}
+    cmd: |
+      ${qwen4-base}
+      --model /var/lib/models/qwen4-35b-a3b/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf
+      # Exactly the same file as Q6_K_XL NGRAM
+      --ple /var/lib/models/qwen4-35b-a3b/Qwen4-35B-A3B-engram-Q8_0.gguf_file
+      --gpu
+      --ctx ${ctx-size}
+      --k q4
+      --v q4
+
+      # Run `rustingstrata calibrate` and `rustingstrata spec`
+      --mtp 2
+      --spec-type ngram-mod
+      --spec-ngram-size-n 12
+      --spec-draft-n-max 4
+      --chunk 4096
+      --short 32
+    <<: *qwen-params
+
   # --------------------------------------------------------------------------------
   # Qwen3.8 Flash Next
   # --------------------------------------------------------------------------------
@@ -316,7 +364,7 @@ models:
       --cache-type-k q8_0
       --cache-type-v q4_0
       --parallel 4
-    <<: *qwen3-8-params
+    <<: *qwen-params
 
   "Qwen3.8-Flash-Next-Coder-RAM":
     unlisted: true

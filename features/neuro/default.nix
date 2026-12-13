@@ -26,6 +26,8 @@
   overrides = final: prev: {
     qmd = inputs.qmd.packages.${prev.stdenv.hostPlatform.system}.default;
 
+    rustingstrata = final.callPackage ./rustingstrata.pkg.nix {};
+
     llama-cpp =
       # stew675/llama.cpp/rdna-boosts
       # On par with Vulkan
@@ -106,6 +108,7 @@ in {
     nixpkgs.allowedUnfreePackages = [
       # MongoDB for LibreChat
       "mongodb"
+      "rustingstrata"
     ];
 
     systemd.services.llama-swap = lib.mkMerge [
@@ -118,7 +121,7 @@ in {
       # 1. Add `llama-cpp` to the PATH
       # 2. Reading config from `/etc` instead of cli arg
       {
-        path = with pkgs; [llama-cpp llama-cpp-upstream-server stable-diffusion-cpp];
+        path = with pkgs; [llama-cpp llama-cpp-upstream-server rustingstrata stable-diffusion-cpp];
 
         serviceConfig.ExecStart = with config.services.llama-swap;
           lib.mkForce
@@ -252,10 +255,15 @@ in {
 
     nixpkgs.overlays = overlays;
 
+    nixpkgs.allowedUnfreePackages = [
+      "rustingstrata"
+    ];
+
     home.packages = with pkgs; [
       python314Packages.huggingface-hub
       llama-cpp
       llama-cpp-upstream-server
+      rustingstrata
       unsloth-desktop
 
       # Enable GPU support
