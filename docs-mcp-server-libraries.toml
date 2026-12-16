@@ -1,0 +1,12 @@
+# Libraries of this project whose documentation is indexed into docs_mcp_server.
+# Each entry: name (the library name used for searching), description, url (scraped).
+
+[[libraries]]
+name = "dendritic_pattern"
+description = "NixOS Dendritic Design with flake-parts"
+url = "https://github.com/Doc-Steve/dendritic-design-with-flake-parts/wiki"
+
+[[libraries]]
+name = "flake-parts"
+description = "NixOS Flake Parts framework"
+url = "https://flake.parts/"

@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "skills": {
+    "project-libraries": {
+      "source": "aitvann/skills",
+      "sourceType": "github",
+      "skillPath": "project-libraries/SKILL.md",
+      "computedHash": "559663be0ab7bfdcd41a845e4afa8b5b6a3a30060df762b7ec389a28adafd653"
+    },
+    "shell-scripting": {
+      "source": "aitvann/skills",
+      "sourceType": "github",
+      "skillPath": "shell-scripting/SKILL.md",
+      "computedHash": "5642594d19b5b0eeb4b9a48f8dae03091adabe22acae5f01cb378fd87f2ce096"
+    }
+  }
+}
