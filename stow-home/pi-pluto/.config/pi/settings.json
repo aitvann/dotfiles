@@ -15,6 +15,7 @@
   },
   "packages": [
     "https://github.com/jojopirker/pi-timer",
+    "https://github.com/raykrueger/pi-context-local",
     "https://github.com/sting8k/pi-vcc",
     "https://github.com/hypnoglow/pi-llama-swap",
     {
@@ -27,8 +28,8 @@
     "disableBuiltins": true
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"https://github.com/sting8k/pi-vcc\",\"scope\":\"user\"}": "0.13.0",
-    "{\"source\":\"https://github.com/nicobailon/pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+    "{\"source\":\"https://github.com/sting8k/pi-vcc\",\"scope\":\"user\"}": "0.13.1",
+    "{\"source\":\"https://github.com/nicobailon/pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"https://github.com/raykrueger/pi-context-local\",\"scope\":\"user\"}": "1.0.0"
   }
 }
-

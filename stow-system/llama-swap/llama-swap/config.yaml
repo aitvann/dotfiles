@@ -70,8 +70,7 @@ macros:
 
   "qwen4-base": >
     ${rstrata-base}
-      # chat only
-      # -n 131072
+      # Default, get's overriden from a request
       --reasoning-effort low
 
   "sd-base": >
