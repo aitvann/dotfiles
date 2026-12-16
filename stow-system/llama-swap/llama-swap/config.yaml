@@ -8,7 +8,7 @@
 logLevel: debug
 logToStdout: "both"
 
-globalTTL: 600
+globalTTL: 3600
 includeAliasesInList: true
 
 macros:
@@ -66,7 +66,8 @@ macros:
       --addr 127.0.0.1:${PORT}
 
       --cache-ram 0
-      --vram-margin 0
+      --prompt-cache /var/lib/rustingstrata-prompt-cache/
+      --vram-margin 32
 
   "qwen4-base": >
     ${rstrata-base}
@@ -327,6 +328,7 @@ models:
       # Exactly the same file as Q6_K_XL NGRAM
       --ple /var/lib/models/qwen4-35b-a3b/Qwen4-35B-A3B-engram-Q8_0.gguf_file
       --gpu
+      --arena
       --ctx ${ctx-size}
       --k q4
       --v q4

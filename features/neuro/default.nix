@@ -219,6 +219,7 @@ in {
     # hf download hf://unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf --local-dir /var/lib/models
     systemd.tmpfiles.rules = [
       "d /var/lib/models  0777 root root -"
+      "d /var/lib/rustingstrata-prompt-cache  0777 root root -"
     ];
 
     environment.etc = lib.mkMerge [
