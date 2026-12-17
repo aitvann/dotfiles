@@ -1,12 +1,108 @@
 # Libraries of this project whose documentation is indexed into docs_mcp_server.
-# Each entry: name (the library name used for searching), description, url (scraped).
+# Each entry: name (the library name used for searching) and url (scraped).
+# The comment of an entry describes what its documentation covers and what to
+# query it for.
 
 [[libraries]]
+# NixOS Dendritic Design with flake-parts: the wiki guide behind this
+# repository's layout. Basics defines what a feature is, the file organization
+# and the flake-parts framework it builds on. Dendritic_Aspects catalogues the
+# aspect patterns (Simple, Multi Context, Inheritance, Conditional, Collector,
+# Constants, DRY, Factory), each with its use case, module structure and code
+# example. Comprehensive_Example annotates a reference repository: feature
+# directories named after the feature with (N)/(D) usage brackets, system
+# types, factory and DRY aspects. FAQ covers adoption, migration and
+# comparisons to template repositories; Acknowledgement lists optional
+# libraries and reference repositories. Query for how to structure features
+# and which aspect pattern fits a reuse scenario.
 name = "dendritic_pattern"
-description = "NixOS Dendritic Design with flake-parts"
 url = "https://github.com/Doc-Steve/dendritic-design-with-flake-parts/wiki"
 
 [[libraries]]
+# NixOS Flake Parts framework: the mkFlake module system for flake outputs.
+# Top-level and perSystem modules, the class-typed flake.modules attribute,
+# flake.packages/devShells/checks/apps/overlays/nixosConfigurations, systems,
+# and the module arguments withSystem, getSystem, moduleWithSystem and
+# importApply. Guides cover getting started, the cheat sheet, module-writing
+# best practices, debugging option values, overlays and exporting reusable
+# modules. The options/ reference holds one page per ecosystem flakeModule
+# (devenv, disko, treefmt-nix, git-hooks-nix, home-manager, std, rust-flake
+# and others). Query for how an option is declared and merged, whether
+# something belongs to perSystem or to flake, and which flakeModules a project
+# provides.
 name = "flake-parts"
-description = "NixOS Flake Parts framework"
 url = "https://flake.parts/"
+
+[[libraries]]
+# Official NixOS manual and options reference: installation, configuration,
+# the module system and the full options reference. Query for nixpkgs option
+# paths with their types and defaults, module behaviour, and installation or
+# hardware configuration.
+name = "nixos-manual"
+url = "file:///run/current-system/sw/share/doc/nixos/index.html"
+
+[[libraries]]
+# GNU Stow manual: symlink-farm package management, ignore lists and
+# conflicts. 15 chapters covering terminology, invoking stow, ignore lists,
+# installing and deleting packages, conflicts, mixing operations, multiple stow
+# directories, target maintenance and resource files, plus the GPL and an
+# index. Query for building and removing symlink farms, .stow-local-ignore
+# syntax, and --delete/--adopt behaviour. manual-split/ next to it holds the
+# same manual as 30 per-section pages, which gives finer-grained search hits if
+# that is preferred.
+name = "stow"
+url = "file:///etc/profiles/per-user/general/share/doc/stow/manual-single.html"
+
+[[libraries]]
+# Nix language, builtin and CLI reference manual. Nix Reference Manual,
+# mdBook-style: pages grouped under command-ref/, advanced-topics/,
+# architecture/ and development/, plus c-api.html and glossary.html. Query for
+# nix(1) and nix.conf flags, the Nix expression language, builtins, and
+# derivation/store internals. Distinct from nixos-manual, which covers NixOS
+# options rather than Nix.
+name = "nix-manual"
+url = "file:///run/current-system/sw/share/doc/nix/manual/index.html"
+
+[[libraries]]
+# Zsh manual: options, expansion, completion and modules. The Z Shell Manual,
+# one topic per file (Brace-Expansion.html, Aliasing.html,
+# Arithmetic-Evaluation.html, Alternative-Completion.html, Calendar-*.html and
+# so on). Query for shell options, parameter expansion, the completion system,
+# prompt escapes and ZLE modules. The path carries the version and has no
+# unversioned symlink, so this url and its allowedRoot both need updating when
+# zsh is upgraded.
+name = "zsh"
+url = "file:///run/current-system/sw/share/doc/zsh-5.9.2/index.html"
+
+[[libraries]]
+# Universal Wayland Session Manager: systemd session and environment setup.
+# systemd units and helpers that set up the environment for standalone Wayland
+# compositor sessions, providing XDG autostart, login-session binding and clean
+# shutdown without a persistent daemon. Query for launching a compositor under
+# systemd and session wiring.
+name = "uwsm"
+url = "file:///run/current-system/sw/share/doc/uwsm/README.md"
+
+[[libraries]]
+# systemd environment variable expansion and quoting rules. Deliberately one
+# file: ENVIRONMENT.md, covering systemd's rules for variable expansion,
+# quoting and word splitting in unit directives.
+name = "systemd"
+url = "file:///run/current-system/sw/share/doc/systemd/ENVIRONMENT.md"
+
+[[libraries]]
+# Linux-PAM administration and developer guides. Three guides are bundled,
+# visible as adg-* (Administrator's), mwg-* (Module Writer's) and sag-*
+# (System Administrator's) pages. Query for /etc/pam.d configuration, module
+# options and control flags, and writing PAM modules.
+name = "linux-pam"
+url = "file:///run/current-system/sw/share/doc/Linux-PAM/index.html"
+
+[[libraries]]
+# D-Bus specification, tutorial and system activation documentation. Carries
+# the specification, a tutorial, the FAQ, system-activation.txt and examples/,
+# plus man pages for dbus-daemon, dbus-monitor, dbus-send, dbus-launch,
+# dbus-run-session and dbus-update-activation-environment. Query for bus and
+# service file syntax, activation, and the D-Bus API.
+name = "dbus"
+url = "file:///run/current-system/sw/share/doc/dbus/index.html"

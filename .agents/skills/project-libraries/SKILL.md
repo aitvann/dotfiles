@@ -12,7 +12,7 @@ this project. This skill describes how to find the relevant documentation.
 ## Finding Relevant Documentation
 
 The libraries of the project are listed in `docs-mcp-server-libraries.toml` at the project root.
-Every entry carries the library's `name`, a short `description` and the documentation `url`.
+Every entry carries the library's `name` and the documentation `url`.
 
 A library's documentation is indexed under its `name` from that file (e.g. the entry
 `name = "react"` is indexed as `react`); that name must be used when querying `docs_mcp_server`

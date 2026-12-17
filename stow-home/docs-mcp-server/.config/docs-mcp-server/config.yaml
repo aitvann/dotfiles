@@ -51,7 +51,15 @@ scraper:
       mode: allowedRoots
       allowedRoots:
         - $DOCUMENTS
-      followSymlinks: false
+        - /run/current-system/sw/share/doc/nixos
+        - /run/current-system/sw/share/doc/nix
+        - /run/current-system/sw/share/doc/zsh-5.9.2
+        - /run/current-system/sw/share/doc/uwsm
+        - /run/current-system/sw/share/doc/systemd
+        - /run/current-system/sw/share/doc/Linux-PAM
+        - /run/current-system/sw/share/doc/dbus
+        - /etc/profiles/per-user/general/share/doc/stow
+      followSymlinks: true
       includeHidden: false
 splitter:
   minChunkSize: 500

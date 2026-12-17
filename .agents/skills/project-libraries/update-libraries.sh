@@ -40,16 +40,14 @@ The TOML file must contain one [[libraries]] table per library:
 
   [[libraries]]
   name = "react"
-  description = "React JavaScript library"
   url = "https://react.dev/reference/react"
 
 `name` is the library name under which the documentation is indexed in
-docs_mcp_server; `url` is scraped; `description` is only shown in the script's
-progress messages and must be a single line. The file is parsed as TOML by
-dasel, so the full TOML syntax is accepted.
+docs_mcp_server; `url` is scraped. The file is parsed as TOML by dasel, so
+the full TOML syntax is accepted.
 
 What the script does:
-  1. Parses the TOML file into (name, description, url) entries, keeping only
+  1. Parses the TOML file into (name, url) entries, keeping only
      the entries named by --only when it is given.
   2. Lists the libraries already indexed in docs_mcp_server.
   3. For every entry (unless --only is given, in which case every entry is
@@ -114,12 +112,12 @@ say() {
     exit 1
 }
 
-# Extract (name, description, url) entries as raw TSV lines; entries without
-# a name or a url are dropped. The `plain` writer (dasel >= 3.12.0) emits each
-# spread element as one unquoted line.
+# Extract (name, url) entries as raw TSV lines; entries without a name or a
+# url are dropped. The `plain` writer (dasel >= 3.12.0) emits each spread
+# element as one unquoted line.
 # shellcheck disable=SC2016 # $root is a dasel variable, not a shell one
 mapfile -t entries < <(dasel -i toml -o plain \
-    '($root.libraries ?? []).filter(has("url") && has("name")).map(join("\t", [name, description ?? "", url]))...' \
+    '($root.libraries ?? []).filter(has("url") && has("name")).map(join("\t", [name, url]))...' \
     <"$toml_file")
 
 # Keep only the entries named by --only (comma-separated list)
@@ -181,7 +179,7 @@ failed=0
 index=0
 for entry in "${entries[@]}"; do
     index=$((index + 1))
-    IFS=$'\t' read -r name description url <<<"$entry"
+    IFS=$'\t' read -r name url <<<"$entry"
 
     # With --only, the scrape is run unconditionally, so that docs-mcp-server
     # itself reports the state of the library (e.g. "Already scraped") rather
@@ -197,9 +195,9 @@ for entry in "${entries[@]}"; do
     rescrape_flags=()
     if is_in "$name" "$failed_names"; then
         rescrape_flags=(--replace)
-        say "[$index/$total] Scraping $name ($description), the indexed status is \"failed\""
+        say "[$index/$total] Scraping $name, the indexed status is \"failed\""
     else
-        say "[$index/$total] Scraping $name ($description)"
+        say "[$index/$total] Scraping $name"
     fi
 
     if ! docs-mcp-server scrape "$name" "$url" "${rescrape_flags[@]}" "${extra_flags[@]}"; then

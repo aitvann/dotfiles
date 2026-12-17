@@ -84,7 +84,25 @@
         };
 
         devShells.default = pkgs.mkShell {
-          IMPURITY_GROUPS = "*";
+          IMPURITY_GROUPS = let
+            packages = [
+              "nvim"
+              "tmux"
+              "hypr"
+              "sh"
+              "zsh"
+              "maintenance"
+              "beets"
+              "codebook"
+              "ssh"
+              "current-location"
+              "file-manager"
+              "terminal"
+              "git-ui"
+              "llama-swap"
+            ];
+          in
+            lib.concatStringsSep " " packages;
           shellHook = ''
             export IMPURITY_PATH="$PWD"
           '';
@@ -122,6 +140,11 @@
             marksman
             clojure-lsp
             vimdoc-language-server
+
+            # Agent tools
+            nil
+            # TODO: Use upstream after update
+            (import inputs.nixpkgs-master {inherit system;}).dasel
           ];
         };
       };
