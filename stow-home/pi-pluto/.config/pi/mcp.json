@@ -61,6 +61,12 @@
         "get_release_timeline": "hidden"
       }
     },
+    "mcp-nixos": {
+      "enabled": false,
+      "command": "mcp-nixos",
+      "description": "NixOS / Nix packages, modules, programs, flakes, versions online search tool",
+      "exposure": "direct"
+    },
     "context7": {
       "enabled": false,
       "url": "https://mcp.context7.com/mcp"

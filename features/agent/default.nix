@@ -1,5 +1,6 @@
 {
   config',
+  inputs,
   mkModuleOption,
   ...
 }: {
@@ -15,6 +16,7 @@
     ];
 
     nixpkgs.overlays = [
+      inputs.mcp-nixos.overlays.default
       (final: prev: {
         docs-mcp-server = final.callPackage ./docs-mcp-server.pkg.nix {};
         cratesio-mcp = final.callPackage ./cratesio-mcp.pkg.nix {};
@@ -29,7 +31,6 @@
       "OPENAI_API_BASE=\"http://localhost:11434/v1\""
       "OPENAI_API_KEY=\"none\""
       "DOCS_MCP_EMBEDDING_MODEL=\"EmbeddingGemma-2-VRAM-IGPU\""
-      "DOCS_MCP_SCRAPER_SECURITY_FILE_ACCESS_ALLOWED_ROOTS=\"/home/general/playground/docs-mcp-server-local-sources\""
     ];
 
     programs.pi-coding-agent = {
@@ -43,6 +44,7 @@
       docs-mcp-server
       cratesio-mcp
       agents-lsp
+      mcp-nixos
 
       # Required for Pi to install extentions
       nodejs_22

@@ -1,5 +1,6 @@
 {
   "mcpServers": {
-    "docs-mcp-server": { "enabled": true }
+    "docs-mcp-server": { "enabled": true },
+    "mcp-nixos": { "enabled": true }
   }
 }
