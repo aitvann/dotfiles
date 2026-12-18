@@ -84,25 +84,23 @@
         };
 
         devShells.default = pkgs.mkShell {
-          IMPURITY_GROUPS = let
-            packages = [
-              "nvim"
-              "tmux"
-              "hypr"
-              "sh"
-              "zsh"
-              "maintenance"
-              "beets"
-              "codebook"
-              "ssh"
-              "current-location"
-              "file-manager"
-              "terminal"
-              "git-ui"
-              "llama-swap"
-            ];
-          in
-            lib.concatStringsSep " " packages;
+          IMPURITY_GROUPS = lib.concatStringsSep " " [
+            "nvim"
+            "tmux"
+            "hypr"
+            "pi-pluto"
+            "sh"
+            "zsh"
+            "maintenance"
+            "beets"
+            "codebook"
+            "ssh"
+            "current-location"
+            "file-manager"
+            "terminal"
+            "git-ui"
+            "llama-swap"
+          ];
           shellHook = ''
             export IMPURITY_PATH="$PWD"
           '';

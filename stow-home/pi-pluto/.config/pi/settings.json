@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "1.6.1",
   "theme": "dark",
-  "defaultProvider": "llama-swap",
+  "defaultProvider": "local",
   "defaultModel": "Qwen4-35b-A3B-RAM-WISE:Coding",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "low",
@@ -17,7 +17,7 @@
     "https://github.com/jojopirker/pi-timer",
     "https://github.com/raykrueger/pi-context-local",
     "https://github.com/sting8k/pi-vcc",
-    "https://github.com/hypnoglow/pi-llama-swap",
+    "https://github.com/gsanhueza/pi-llama-cpp",
     {
       "source": "https://github.com/nicobailon/pi-subagents",
       "prompts": [],
@@ -31,5 +31,17 @@
     "{\"source\":\"https://github.com/sting8k/pi-vcc\",\"scope\":\"user\"}": "0.13.1",
     "{\"source\":\"https://github.com/nicobailon/pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"https://github.com/raykrueger/pi-context-local\",\"scope\":\"user\"}": "1.0.0"
+  },
+  "llamaSettings": {
+    "servers": [
+      {
+        "id": "local",
+        "name": "Local",
+        "url": "http://127.0.0.1:11434"
+      }
+    ],
+    "sortBy": "api",
+    "showServerUrls": false
   }
 }
+

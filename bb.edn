@@ -8,12 +8,14 @@
 
   update-system
   (do
-    (shell "nix flake update")
-    (shell "mozilla-addons-to-nix packages/firefox-addons.json packages/generated-firefox-addons.nix")
+    ; (shell "nix flake update")
+    ; (shell "mozilla-addons-to-nix packages/firefox-addons.json packages/generated-firefox-addons.nix")
     (shell "echo Now you gotta update every package in packages/ manually :)")
     (shell "echo Run after rebuild:")
     (shell "echo nix-index")
-    (shell "echo pi update --extensions"))
+    ; Listing only trusted extensions
+    (shell "echo PI_OFFLINE=0 pi update --extension https://github.com/sting8k/pi-vcc")
+    (shell "echo PI_OFFLINE=0 pi update --extension https://github.com/nicobailon/pi-subagents"))
 
   ; `browser.places.importBookmarksHTML` setting overrides existing bookmarks
   ; run it in case of closing Firefox without importing bookmarks

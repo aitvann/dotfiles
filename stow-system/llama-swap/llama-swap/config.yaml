@@ -97,14 +97,12 @@ x-qwen-params: &qwen-params
 
   metadata:
     output_length: 65536
-    reasoning:
-      format: qwen3.8
-      # Common among Qwen4 and Qwen3.8
-      levels: [off, low, xhigh]
-      # Qwen4
-      # levels: [off, low, high, xhigh]
-      # Qwen3.8
-      # levels: [off, low, medium, xhigh]
+    # Common among Qwen4 and Qwen3.8
+    reasoning_effort_levels: [off, low, xhigh]
+    # Qwen4
+    # reasoning_effort_levels: [off, low, high, xhigh]
+    # Qwen3.8
+    # reasoning_effort_levels: [off, low, medium, xhigh]
 
   filters:
     setParams:

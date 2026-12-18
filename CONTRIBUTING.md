@@ -255,9 +255,10 @@ NixOS update commits must be named `nixos: update`.
   package it comes from: a package upgrade may move its documentation to a versioned path and the
   previous store path is deleted from the system, leaving the url pointing at nothing.
 - `file://` library added, moved or removed → `scraper.security.fileAccess.allowedRoots` inside
-  `stow-home/docs-mcp-server/.config/docs-mcp-server/config.yaml` is updated in the same change: it
-  allows exactly the directories the `file://` urls live under, so a directory no library uses is
-  removed from it.
+  `stow-home/docs-mcp-server/.config/docs-mcp-server/config.yaml` is updated in the same change:
+  it allows exactly the directories the `file://` urls live under, so a directory no library uses
+  is removed from it.
+- Extensions listed in bb.end:update-system must be used by Pi configuration.
 - Keep Nix minimal; keep the stow files as the source of truth.
 
 ## Verification
