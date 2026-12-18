@@ -405,7 +405,7 @@ models:
     capabilities:
       context: ${ctx-size}
     cmd: |
-      ${llama-base-upstream}
+      ${llama-base}
       -m /var/lib/models/embeddinggemma-2/embeddinggemma-2-BF16.gguf
       --embeddings
       --gpu-layers all
@@ -415,7 +415,7 @@ models:
       --pooling mean
       --parallel 1
       # Forcing it to use iGPU
-      --device Vulkan1
+      --device Vulkan0
       # It does not see iGPU for some reason
       # --main-gpu 1
 
@@ -434,6 +434,7 @@ routing:
             - "Qwen3.8-27B-VRAM-WISE"
             - "Qwen3.8-27B-VRAM-UNCENSORED"
             - "Qwen3.8-27B-RAM"
+            - "Qwen4-35b-A3B-RAM-WISE"
             - "Qwen3.8-Flash-Next-RAM"
             - "Qwen3.8-Flash-Next-Coder-RAM"
 
