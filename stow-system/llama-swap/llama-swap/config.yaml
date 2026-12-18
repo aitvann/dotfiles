@@ -208,6 +208,10 @@ models:
   # ctx-size: 65536
   # 2^17
   # ctx-size: 131072
+  # 2^17 + 2^16
+  # ctx-size: 196608
+  # 2^18
+  # ctx-size: 262144
 
   # --------------------------------------------------------------------------------
   # Gemma4 26b A4b
@@ -317,7 +321,12 @@ models:
       The model does not fit into VRAM.
       Good for agentic coding coding.
     macros:
-      ctx-size: 131072
+      # 2^17
+      # ctx-size: 131072
+      # 2^17 + 2^16
+      # ctx-size: 196608
+      # 2^18
+      ctx-size: 262144
     capabilities:
       context: ${ctx-size}
     cmd: |
@@ -328,8 +337,8 @@ models:
       --gpu
       --arena
       --ctx ${ctx-size}
-      --k q4
-      --v q4
+      --k q8
+      --v q8
 
       # Run `rustingstrata calibrate` and `rustingstrata spec`
       --mtp 2

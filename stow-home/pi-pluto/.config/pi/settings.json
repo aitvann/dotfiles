@@ -4,7 +4,7 @@
   "defaultProvider": "local",
   "defaultModel": "Qwen4-35b-A3B-RAM-WISE:Coding",
   "hideThinkingBlock": true,
-  "defaultThinkingLevel": "low",
+  "defaultThinkingLevel": "xhigh",
   "tuiMode": "fullscreen",
   "enableInstallTelemetry": false,
   "enableAnalytics": false,
@@ -44,4 +44,3 @@
     "showServerUrls": false
   }
 }
-

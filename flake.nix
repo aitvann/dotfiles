@@ -88,7 +88,8 @@
             "nvim"
             "tmux"
             "hypr"
-            "pi-pluto"
+            # It really likes to edit the settings file
+            # "pi-pluto"
             "sh"
             "zsh"
             "maintenance"
@@ -141,7 +142,7 @@
 
             # Agent tools
             nil
-            # TODO: Use upstream after update
+            # TODO: Use upstream after an update
             (import inputs.nixpkgs-master {inherit system;}).dasel
           ];
         };
