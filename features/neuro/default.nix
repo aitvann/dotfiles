@@ -56,35 +56,6 @@
     llama-cpp-upstream-server = final.writeShellScriptBin "llama-server-upstream" ''
       exec ${final.llama-cpp-upstream}/bin/llama-server "$@"
     '';
-
-    stable-diffusion-cpp =
-      (prev.stable-diffusion-cpp.override {
-        rocmSupport = true;
-      }).overrideAttrs (
-        finalAttrs: prevAttrs: rec {
-          version = "master-920-2f88688";
-
-          src = prev.fetchgit {
-            url = "https://github.com/leejet/stable-diffusion.cpp";
-            tag = version;
-            hash = "sha256-TkPBSL0DBIYP4fSFXGaV/zHsswic4LbniK/Ug+fl7Hw";
-            fetchSubmodules = true;
-          };
-
-          cmakeFlags =
-            prevAttrs.cmakeFlags
-            ++ [
-              "-DSDCPP_BUILD_VERSION=${version}"
-            ];
-
-          # # Use prebuild frontend
-          # patchPhase = ''
-          #   cp -r ${final.sdcpp-webui} examples/server/frontend/dist
-          # '';
-
-          meta.mainProgram = "sd-server";
-        }
-      );
   };
 
   overlays = [
@@ -121,7 +92,7 @@ in {
       # 1. Add `llama-cpp` to the PATH
       # 2. Reading config from `/etc` instead of cli arg
       {
-        path = with pkgs; [llama-cpp llama-cpp-upstream-server rustingstrata stable-diffusion-cpp];
+        path = with pkgs; [llama-cpp llama-cpp-upstream-server rustingstrata stable-diffusion-cpp-vulkan];
 
         serviceConfig.ExecStart = with config.services.llama-swap;
           lib.mkForce
