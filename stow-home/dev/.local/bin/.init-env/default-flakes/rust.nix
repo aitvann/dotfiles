@@ -63,14 +63,16 @@
           ];
         });
 
-        mkDevShell = toolchain:
+        mkDevShell = toolchain: let
+          toolchain' = mkToolchain toolchain;
+        in
           pkgs.mkShell {
-            RUST_SRC_PATH = "${toolchain}/lib/rustlib/src/rust/library";
+            RUST_SRC_PATH = "${toolchain'}/lib/rustlib/src/rust/library";
             buildInputs = runtimeDeps;
             nativeBuildInputs =
               buildDeps
               ++ devDeps
-              ++ [(mkToolchain toolchain)];
+              ++ [toolchain'];
           };
       in {
         _module.args.pkgs = import inputs.nixpkgs {
