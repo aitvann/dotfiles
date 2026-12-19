@@ -420,7 +420,7 @@ models:
       --batch-size ${ctx-size}
       --ubatch-size ${ctx-size}
       --pooling mean
-      --parallel 1
+      --parallel 4
       # Forcing it to use iGPU
       --device Vulkan0
       # It does not see iGPU for some reason

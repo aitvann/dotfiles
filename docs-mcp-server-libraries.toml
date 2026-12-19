@@ -34,6 +34,38 @@ name = "flake-parts"
 url = "https://flake.parts/"
 
 [[libraries]]
+# Xray-core (Project X) documentation in the language of origin, Chinese.
+# Quick start: installation, running a config and the xray CLI (run, api,
+# convert, tls and the key generators). level-0 is a beginner course in nine
+# chapters: VPS preparation, SSH, hardening, website and certificate setup,
+# Xray server and client. level-1 covers working modes, routing and fallbacks,
+# SNI-based fallback and DNS-based split routing. level-2 covers transparent
+# proxying (tproxy, iptables gid, fwmark and sendThrough redirection), traffic
+# statistics, VLESS reverse proxy, nginx/haproxy TLS tunnels and Cloudflare
+# Warp. Query for how a deployment is put together and why a routing or
+# fallback setup looks the way it does. That quick-start part is flagged as
+# stale upstream, so field-level answers belong to xray_reference_config.
+name = "xray_documentation"
+url = "https://xtls.github.io/document/"
+
+[[libraries]]
+# Xray-core configuration reference in the language of origin, Chinese. One
+# page per top-level object of config.json -- env, log, api, dns, routing,
+# policy, stats, fakedns, metrics, observatory (burstObservatory included),
+# geodata, version -- giving each field's type, default and matching rules.
+# inbounds/ and outbounds/ hold one page per protocol: vless, vmess, trojan,
+# shadowsocks, socks, http, hysteria, wireguard, masque, tun, tunnel,
+# dokodemo, freedom, blackhole, dns, loopback. transports/ holds one page per
+# stream setting: raw, tcp, websocket, http, h2, httpupgrade, quic, grpc,
+# mkcp, splithttp, xhttp, finalmask, tls, reality and sockopt. features/
+# covers XTLS, fallback, browser dialer and multi-file config. Query for the
+# field names and defaults behind stow-system/xray-*/xray/config.json. The
+# reference tracks the newest Xray-core release, pre-releases included, and
+# names no version of its own.
+name = "xray_reference_config"
+url = "https://xtls.github.io/config/"
+
+[[libraries]]
 # Official NixOS manual and options reference: installation, configuration,
 # the module system and the full options reference. Query for nixpkgs option
 # paths with their types and defaults, module behaviour, and installation or
