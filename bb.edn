@@ -14,7 +14,7 @@
     (shell "echo Run after rebuild:")
     (shell "echo nix-index")
     ; Listing only trusted extensions
-    (shell "echo PI_OFFLINE=0 pi update --extension https://github.com/sting8k/pi-vcc")
+    (shell "echo PI_OFFLINE=0 pi update --extension https://github.com/dimk90/pi-context-view")
     (shell "echo PI_OFFLINE=0 pi update --extension https://github.com/nicobailon/pi-subagents"))
 
   ; `browser.places.importBookmarksHTML` setting overrides existing bookmarks

@@ -16,8 +16,9 @@
   "packages": [
     "https://github.com/jojopirker/pi-timer",
     "https://github.com/raykrueger/pi-context-local",
-    "https://github.com/sting8k/pi-vcc",
     "https://github.com/gsanhueza/pi-llama-cpp",
+    "https://github.com/felixwoolford/transparent-compact-pi",
+    "https://github.com/dimk90/pi-context-view",
     {
       "source": "https://github.com/nicobailon/pi-subagents",
       "prompts": [],
@@ -28,9 +29,9 @@
     "disableBuiltins": true
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"https://github.com/sting8k/pi-vcc\",\"scope\":\"user\"}": "0.13.1",
     "{\"source\":\"https://github.com/nicobailon/pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"https://github.com/raykrueger/pi-context-local\",\"scope\":\"user\"}": "1.0.0"
+    "{\"source\":\"https://github.com/raykrueger/pi-context-local\",\"scope\":\"user\"}": "1.0.0",
+    "{\"source\":\"https://github.com/felixwoolford/transparent-compact-pi\",\"scope\":\"user\"}": "0.14.3"
   },
   "llamaSettings": {
     "servers": [
@@ -44,3 +45,4 @@
     "showServerUrls": false
   }
 }
+
