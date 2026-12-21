@@ -31,7 +31,8 @@
   "extensionChangelogVersions": {
     "{\"source\":\"https://github.com/nicobailon/pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"https://github.com/raykrueger/pi-context-local\",\"scope\":\"user\"}": "1.0.0",
-    "{\"source\":\"https://github.com/felixwoolford/transparent-compact-pi\",\"scope\":\"user\"}": "0.14.3"
+    "{\"source\":\"https://github.com/felixwoolford/transparent-compact-pi\",\"scope\":\"user\"}": "0.14.3",
+    "{\"source\":\"https://github.com/dimk90/pi-context-view\",\"scope\":\"user\"}": "0.10.0"
   },
   "llamaSettings": {
     "servers": [
@@ -45,4 +46,3 @@
     "showServerUrls": false
   }
 }
-

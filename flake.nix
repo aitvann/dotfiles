@@ -136,6 +136,8 @@
             lua-language-server
             stylua
 
+            tombi
+
             marksman
             clojure-lsp
             vimdoc-language-server
