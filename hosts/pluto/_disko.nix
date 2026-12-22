@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   disko.devices = {
     disk = {
       main = {
@@ -75,6 +75,14 @@
                       mountpoint = "/home/general/.local/share/monero";
                       mountOptions = ["compress=zstd" "noatime"];
                     };
+                    # CoW and compressing might hurt inference performance.
+                    # btrfs mount options are filesystem-wide (only the first mount's take effect),
+                    # so this is enforced per-file via the
+                    # NOCOW flag (chattr +C) on the subvolume root, not via mount options.
+                    "@models" = {
+                      mountpoint = "/var/lib/models";
+                      mountOptions = ["noatime"];
+                    };
                   };
                   extraArgs = ["-f" "-L NIXROOT"];
                 };
@@ -101,6 +109,17 @@
           };
         };
       };
+    };
+  };
+
+  systemd.services.models-nocow = {
+    after = ["var-lib-models.mount"];
+    requires = ["var-lib-models.mount"];
+    wantedBy = ["multi-user.target"];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.e2fsprogs}/bin/chattr +C /var/lib/models";
     };
   };
 }

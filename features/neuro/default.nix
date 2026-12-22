@@ -84,6 +84,7 @@ in {
 
     systemd.services.llama-swap = lib.mkMerge [
       {
+        unitConfig.RequiresMountsFor = ["/var/lib/models"];
         # Make it see both GPU's
         environment.GGML_VK_VISIBLE_DEVICES = "0,1";
       }
@@ -129,6 +130,7 @@ in {
     systemd.services.comfyui = lib.mkMerge [
       {
         serviceConfig.ReadWritePaths = ["/etc/comfyui/extra_model_paths.yaml"];
+        unitConfig.RequiresMountsFor = ["/var/lib/models"];
       }
 
       # TODO: Make it actually work
