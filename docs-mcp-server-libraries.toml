@@ -73,15 +73,26 @@ names no version of its own.
 url = "https://xtls.github.io/config/"
 
 [[libraries]]
-enable = false
-hide = true
 name = "arch_wiki"
 description = """
-The Arch Wiki. An overview of basically everything there is in Linux.
+The Arch Wiki: the community-maintained documentation wiki of Arch Linux
+that doubles as a general Linux reference -- most articles are
+distribution-agnostic, one article per topic under broad categories. Obvious
+ground: installation and boot, desktop environments and window managers,
+package management (pacman, AUR, makepkg), audio, networking, hardware and
+drivers down to per-laptop-model pages, gaming (Steam, Wine, Proton) and
+system administration. Less expected ground: amateur radio and SDR,
+television and home theatre, cryptocurrencies and hardware wallets,
+volunteer computing (BOINC, Folding@home), home automation, 3D printing,
+biometrics and smart cards, accessibility, fax and VoIP telephony, and
+how-tos like turning any movie into a DVD. Query for how a Linux system,
+application or piece of hardware is installed, configured and tuned.
 """
+scrape-args = ["--max-pages", "131072", "--max-depth", "9"]
+# For web scraping only
 # Does not exclude `<Name>_(<language>) -- Arch Wiki`
-scrape-args = ["--max-pages", "131072", "--max-depth", "9", "--exclude-pattern", "/_\\([^)]+\\)/"]
-url = "https://wiki.archlinux.org/title/"
+# scrape-args = ["--max-pages", "131072", "--max-depth", "9", "--exclude-pattern", "/_\\([^)]+\\)/"]
+url = "file:///etc/profiles/per-user/general/share/doc/arch-wiki/html/"
 
 [[libraries]]
 name = "nixos-manual"

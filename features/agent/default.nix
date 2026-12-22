@@ -21,6 +21,7 @@
         docs-mcp-server = final.callPackage ./docs-mcp-server.pkg.nix {};
         cratesio-mcp = final.callPackage ./cratesio-mcp.pkg.nix {};
         agents-lsp = final.callPackage ./agent-lsp.pkg.nix {};
+        arch-wiki-docs = final.callPackage ./arch-wiki-docs.pkg.nix {};
       })
     ];
 
@@ -40,6 +41,8 @@
     home.packages = with pkgs; [
       openspec
       skills
+
+      arch-wiki-docs
 
       docs-mcp-server
       cratesio-mcp
