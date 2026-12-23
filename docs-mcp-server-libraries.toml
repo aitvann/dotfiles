@@ -73,6 +73,41 @@ names no version of its own.
 url = "https://xtls.github.io/config/"
 
 [[libraries]]
+name = "sops"
+description = """
+SOPS (Secrets OPerationS): the CLI that encrypts secret files in place,
+keeping the surrounding YAML, JSON, ENV, INI or BINARY structure in the clear
+so the file stays a valid, diffable config and only the values are encrypted.
+Encryption uses "identities" -- age, PGP/GnuPG, AWS KMS, GCP KMS, Azure Key
+Vault, HuaweiCloud KMS and HashiCorp Vault/OpenBao -- chosen per file by a
+.sops.yaml of keys and creation_rules (path_regex to key_groups). Pages cover
+installation, first steps, common operations (edit, encrypt/decrypt, -i,
+--extract, set/unset), advanced usage, one page per identity, key management,
+publishing, a reference and the security model; a CNCF sandbox project under
+MPL 2.0. Query for the CLI flags, the .sops.yaml creation_rules syntax and
+which identity fits a backend. The Nix integration is sops_nix.
+"""
+url = "https://getsops.io/docs/"
+
+[[libraries]]
+name = "sops_nix"
+description = """
+sops-nix: atomic, declarative secret provisioning for NixOS on top of sops.
+Secrets are decrypted from sops files at activation time, one secret per file
+and access-controlled declaratively (owner, group, mode). Modules exist for
+NixOS, nix-darwin, home-manager and Finix; sops.secrets.<name> takes sopsFile,
+format (YAML, JSON, INI, dotenv, binary), key, owner, group, mode, path,
+neededForUsers, restartUnits and reloadUnits, with sops.defaultSopsFile and
+sops.age.keyFile / sops.gnupg.* for the decryption keys (age or GPG, with
+ssh-to-age / ssh-to-pgp shims for SSH keys; cloud KMS only via env vars, not
+officially supported). Secrets land in /run/secrets (system) or
+$XDG_RUNTIME_DIR/secrets.d (home-manager); neededForUsers serves
+hashedPasswordFile before users exist. Query for declaring and referencing a
+secret and wiring its key. The underlying tool and file format are sops.
+"""
+url = "https://raw.githubusercontent.com/Mic92/sops-nix/refs/heads/master/README.md"
+
+[[libraries]]
 name = "arch_wiki"
 description = """
 The Arch Wiki: the community-maintained documentation wiki of Arch Linux
