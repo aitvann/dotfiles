@@ -147,11 +147,31 @@ conflicts. 15 chapters covering terminology, invoking stow, ignore lists,
 installing and deleting packages, conflicts, mixing operations, multiple stow
 directories, target maintenance and resource files, plus the GPL and an
 index. Query for building and removing symlink farms, .stow-local-ignore
-syntax, and --delete/--adopt behaviour. manual-split/ next to it holds the
-same manual as 30 per-section pages, which gives finer-grained search hits if
-that is preferred.
+syntax, and --delete/--adopt behaviour.
 """
-url = "file:///etc/profiles/per-user/general/share/doc/stow/manual-single.html"
+url = "file:///etc/profiles/per-user/general/share/doc/stow/manual-split/"
+
+[[libraries]]
+name = "kitty"
+description = """
+Kitty terminal emulator documentation. Quickstart covers installation,
+desktop integration and building from source; overview the design philosophy,
+tabs, windows and scrolling. conf.html is the kitty.conf reference -- fonts,
+cursor, scrollback, mouse, performance, bell, window layout, tab bar, color
+scheme, listing every keyboard group and mappable action. layouts covers the Stack,
+Tall, Fat, Grid, Splits, Horizontal and Vertical layouts, docked windows and resizing.
+kittens/ holds one page per kitten -- icat, diff, themes, choose-fonts, hints,
+command-palette, choose-files, unicode_input, ssh, transfer, panel, dnd,
+notify and others -- plus writing custom ones. remote-control.html and
+generated/rc.html document the socket protocol and every kitten @ action;
+sessions, marks, shell-integration, pipe and open_actions cover the rest of
+the scripting surface. protocol-extensions.html and its pages document the
+escape-code extensions: graphics, keyboard, text sizing, drag and drop, file
+transfer, multiple cursors, color stack, underlines and wide gamut colors.
+generated/ holds the option references for launch, save-as-session, ssh-copy,
+color names and window matching.
+"""
+url = "file:///etc/profiles/per-user/general/share/doc/kitty/html/"
 
 [[libraries]]
 name = "nix-manual"

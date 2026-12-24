@@ -59,6 +59,7 @@ scraper:
         - /run/current-system/sw/share/doc/Linux-PAM
         - /run/current-system/sw/share/doc/dbus
         - /etc/profiles/per-user/general/share/doc/stow
+        - /etc/profiles/per-user/general/share/doc/kitty
         - /etc/profiles/per-user/general/share/doc/arch-wiki
       followSymlinks: true
       includeHidden: false
