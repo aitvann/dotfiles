@@ -18,6 +18,10 @@
         resultBytes (.encode encoder (.getBytes txt))]
     (String. resultBytes)))
 
+(defn uri-encode [txt]
+  ; URLEncoder is form encoding, which renders a space as "+"; a URI needs "%20".
+  (str/replace (java.net.URLEncoder/encode txt "UTF-8") "+" "%20"))
+
 (def xray-config (json/parse-string (slurp xray-config-path) true))
 
 (defn build-vless  [uuid]
@@ -53,15 +57,32 @@
    (map #(array-map (:email %) {:links (list (build-ss (:password %)))}))
    (into {})))
 
+(defn build-hysteria [auth]
+  ; The server is addressed by IP but presents the ACME certificate for
+  ; observatory.st, so the SNI has to be sent for the certificate to verify.
+  (str "hysteria2://" (uri-encode auth) "@" host-ip ":443/?sni=observatory.st#Finland"))
+
+(def hysteria-links
+  (->>
+   xray-config
+   :inbounds
+   (filter #(= (:tag %) "hysteria-in"))
+   first
+   :settings
+   :users
+   (map #(array-map (:email %) {:links (list (build-hysteria (:auth %)))}))
+   (into {})))
+
 (def links
   (->>
    (merge-with
     #(array-map :uuid (or (:uuid %1) (:uuid %2))
                 :links (concat (:links %1) (:links %2)))
-    vless-links)
+    vless-links
+    hysteria-links)
     ; Disable for now
     ; ss-links)
-   (map (fn [[_email {:keys [uuid links]}]] (array-map uuid links)))
+   (map (fn [[email {:keys [uuid links]}]] (array-map (or uuid email) links)))
    (into {})))
 
 (defn make-links-file [links]

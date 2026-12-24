@@ -68,7 +68,7 @@
       enable = true;
       # xray-vless/nginx, xray-ss, iptables, AdGuardHome
       allowedTCPPorts = [443 33964 80 3000];
-      # xray-vless/nginx, xray-ss
+      # nginx -> xray-hysteria, xray-ss
       allowedUDPPorts = [443 33964];
 
       # VLESS-Reality: forward remaining ports (udp:443 is forwarded by xray) to a mask site (wikipedia.org)
@@ -94,6 +94,9 @@
       enable = true;
       settingsFile = "${inputs.self}/stow-system/xray-${config.networking.hostName}/xray/config.json";
     };
+    # The xray unit runs with DynamicUser, so reading the ACME certificate that
+    # the hysteria inbound references needs the certificate's group.
+    systemd.services.xray.serviceConfig.SupplementaryGroups = [config.services.nginx.group];
 
     services.nginx = {
       enable = true;
