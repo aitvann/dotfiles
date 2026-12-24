@@ -57,10 +57,24 @@
    (map #(array-map (:email %) {:links (list (build-ss (:password %)))}))
    (into {})))
 
+(def hysteria-obfs-password
+  (->>
+   xray-config
+   :inbounds
+   (filter #(= (:tag %) "hysteria-in"))
+   first
+   :streamSettings
+   :finalmask
+   :udp
+   first
+   :settings
+   :password))
+
 (defn build-hysteria [auth]
   ; The server is addressed by IP but presents the ACME certificate for
   ; observatory.st, so the SNI has to be sent for the certificate to verify.
-  (str "hysteria2://" (uri-encode auth) "@" host-ip ":443/?sni=observatory.st#Finland"))
+  ; Salamander wraps the QUIC Initial, so that DPI reads neither the SNI nor the fingerprint.
+  (str "hysteria2://" (uri-encode auth) "@" host-ip ":443/?obfs=salamander&obfs-password=" (uri-encode hysteria-obfs-password) "&sni=observatory.st#Finland"))
 
 (def hysteria-links
   (->>
