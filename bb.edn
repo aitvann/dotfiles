@@ -8,8 +8,8 @@
 
   update-system
   (do
-    ; (shell "nix flake update")
-    ; (shell "mozilla-addons-to-nix packages/firefox-addons.json packages/generated-firefox-addons.nix")
+    (shell "nix flake update")
+    (shell "mozilla-addons-to-nix packages/firefox-addons.json packages/generated-firefox-addons.nix")
     (shell "echo Now you gotta update every package in packages/ manually :)")
     (shell "echo Run after rebuild:")
     (shell "echo nix-index")
