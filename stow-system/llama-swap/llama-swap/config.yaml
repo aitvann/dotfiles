@@ -64,6 +64,7 @@ macros:
   "rstrata-base": >
     rustingstrata serve
       --addr 127.0.0.1:${PORT}
+      --verbose
 
       --cache-ram 0
       --prompt-cache /var/lib/rustingstrata-prompt-cache/
@@ -141,6 +142,23 @@ x-qwen-params: &qwen-params
     - "${MODEL_ID}:Coding"
     - "${MODEL_ID}:Thinking"
     # - "${MODEL_ID}" # The base param set is expected to be Instruct
+
+# https://unsloth.ai/docs/models/mistral-5-nemochonk#recommended-settings
+x-mistral-params: &mistral-params
+  capabilities:
+    tools: true
+
+  metadata:
+    output_length: 65536
+    reasoning_effort_levels: [off, low, high, max]
+
+  filters:
+    setParams:
+      max_tokens: 262144
+
+      temperature: 1.0
+      top_p: 1.0
+      min_p: 0.005
 
 # Not assigning names to models so that
 # Open WebUI uses id istead of names
@@ -348,6 +366,32 @@ models:
       --chunk 4096
       --short 32
     <<: *qwen-params
+
+  # --------------------------------------------------------------------------------
+  # NemoChonk Nano
+  # --------------------------------------------------------------------------------
+
+  "NemoChonk-Nano":
+    descriptions:
+      The model does not fit into VRAM.
+    macros:
+      ctx-size: 262144
+    capabilities:
+      context: ${ctx-size}
+    cmd: |
+      ${rstrata-base}
+      --model /var/lib/models/nemochonk-nano/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf
+      # NOTE: Currently ignored, support is comming to RusitingStrata
+      --mtp-model /var/lib/models/nemochonk-nano/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf
+      --arena
+      --ctx 131072
+      --k q8
+      --v q8
+
+      # Run `rustingstrata calibrate`
+      --chunk 512
+      --short 32
+    <<: *mistral-params
 
   # --------------------------------------------------------------------------------
   # Qwen3.8 Flash Next
