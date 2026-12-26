@@ -13,11 +13,11 @@ in {
     services.zapret-discord-youtube = {
       # Using zapret on openwrt instead, enable when unable to connect to wifi
       enable = false;
-      # Run to select a strategy:
+      # Run to select a strategy, remove `configName` and run:
       # ``` sh
       # sudo zapret-test-strategies
       # ````
-      configName = "general(ALT12)";
+      configName = "general";
     };
   });
 

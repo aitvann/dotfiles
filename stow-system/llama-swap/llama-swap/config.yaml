@@ -230,6 +230,8 @@ models:
   # ctx-size: 196608
   # 2^18
   # ctx-size: 262144
+  # 2^19
+  # ctx-size: 524288
 
   # --------------------------------------------------------------------------------
   # Gemma4 26b A4b
@@ -339,11 +341,6 @@ models:
       The model does not fit into VRAM.
       Good for agentic coding coding.
     macros:
-      # 2^17
-      # ctx-size: 131072
-      # 2^17 + 2^16
-      # ctx-size: 196608
-      # 2^18
       ctx-size: 262144
     capabilities:
       context: ${ctx-size}
@@ -371,11 +368,11 @@ models:
   # NemoChonk Nano
   # --------------------------------------------------------------------------------
 
-  "NemoChonk-Nano":
+  "NemoChonk-Nano-RAM":
     descriptions:
       The model does not fit into VRAM.
     macros:
-      ctx-size: 262144
+      ctx-size: 524288
     capabilities:
       context: ${ctx-size}
     cmd: |
@@ -384,7 +381,7 @@ models:
       # NOTE: Currently ignored, support is comming to RusitingStrata
       --mtp-model /var/lib/models/nemochonk-nano/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf
       --arena
-      --ctx 131072
+      --ctx ${ctx-size}
       --k q8
       --v q8
 
@@ -486,6 +483,7 @@ routing:
             - "Qwen3.8-27B-VRAM-UNCENSORED"
             - "Qwen3.8-27B-RAM"
             - "Qwen4-35b-A3B-RAM-WISE"
+            - "NemoChonk-Nano-RAM"
             - "Qwen3.8-Flash-Next-RAM"
             - "Qwen3.8-Flash-Next-Coder-RAM"
 
