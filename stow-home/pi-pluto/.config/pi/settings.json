@@ -26,7 +26,13 @@
     }
   ],
   "subagents": {
-    "disableBuiltins": true
+    "disableBuiltins": true,
+    "agentOverrides": {
+      "scout": { "disabled": false },
+      "worker": { "disabled": false },
+      "delegate": { "disabled": false },
+      "reviewer": { "disabled": false }
+    }
   },
   "extensionChangelogVersions": {
     "{\"source\":\"https://github.com/nicobailon/pi-subagents\",\"scope\":\"user\"}": "0.90.0",

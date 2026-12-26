@@ -1,7 +1,22 @@
 {
-  "disabledFeatures": ["watchdog"],
+  "disabledFeatures": [
+    "watchdog",
+    "agent-management",
+    "panes",
+    "missions",
+    "spawn-budget-grants",
+    "control-overrides",
+    "lane-management",
+    "lane-metadata",
+    "external-machines",
+    "session-sharing"
+  ],
   "asyncByDefault": true,
   "globalConcurrencyLimit": 1,
-  "needsAttentionAfterMs": 300000,
+  "maxActiveAsyncRunsPerSession": 1,
+  "parallel": { "concurrency": 1 },
+  "missions": { "enabled": false },
+  "scheduledRuns": { "enabled": false },
+  "control": { "needsAttentionAfterMs": 300000 },
   "timeoutMs": 3600000
 }
