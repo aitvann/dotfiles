@@ -79,18 +79,6 @@ macros:
     sd-server
       --listen-port ${PORT}
 
-x-gemma4-params: &gemma4-params
-  filters:
-    setParams:
-      top_k: 20
-      min_p: 0.0
-      repetition_penalty: 1.2
-      temperature: 1.0
-      top_p: 0.95
-      presence_penalty: 0.0
-      chat_template_kwargs:
-        enable_thinking: false
-
 # https://unsloth.ai/docs/models/qwen3.6#thinking-mode
 x-qwen-params: &qwen-params
   capabilities:
@@ -142,6 +130,23 @@ x-qwen-params: &qwen-params
     - "${MODEL_ID}:Coding"
     - "${MODEL_ID}:Thinking"
     # - "${MODEL_ID}" # The base param set is expected to be Instruct
+
+# https://unsloth.ai/docs/models/muse-glimmer#recommended-settings
+x-muse-params: &muse-params
+  capabilities:
+    tools: true
+
+  metadata:
+    output_length: 65536
+    reasoning_effort_levels: [off, low, medium, high, xhigh]
+
+  filters:
+    setParams:
+      max_tokens: 262144
+
+      temperature: 1.0
+      top_p: 0.95
+      top_k: 64
 
 # https://unsloth.ai/docs/models/mistral-5-nemochonk#recommended-settings
 x-mistral-params: &mistral-params
@@ -234,25 +239,31 @@ models:
   # ctx-size: 524288
 
   # --------------------------------------------------------------------------------
-  # Gemma4 26b A4b
+  # Muse Glimmer 30b
   # --------------------------------------------------------------------------------
 
-  "Gemma4-26B-A4B-RAM-UNCENSORED":
+  "Muse-Glimmer-30B-VRAM-WISE":
     descriptions:
-      Does not fit into VRAM, but the speed should still be good since it's MoE.
-      Good for creative writing.
-      Fine-tuning hurts accuracy, good for tasks that really require uncensored results.
+      The model takes less space and thus can fit bigger context.
+      Good for agentic coding coding.
     macros:
-      ctx-size: 65536 
+      ctx-size: 262144
+    capabilities:
+      context: ${ctx-size}
     cmd: |
       ${llama-base}
-      --model /var/lib/models/gemma-4-26B-A4B-it-uncensored-Q8_0.gguf
+      -m /var/lib/models/muse-glimmer-1.5-30b/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf
+      -md /var/lib/models/muse-glimmer-1.5-30b/dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf
       --gpu-layers all
+      --spec-draft-ngl all
       --ctx-size ${ctx-size}
       --cache-type-k q8_0
-      --cache-type-v q5_0
+      --cache-type-v q4_0
       --parallel 1
-    <<: *gemma4-params
+      --spec-type draft-dflash
+      --spec-draft-n-max 3
+      --spec-draft-sampling probabilistic
+    <<: *muse-params
 
   # --------------------------------------------------------------------------------
   # Qwen3.8 27b
@@ -477,7 +488,7 @@ routing:
             - "Qwen-Image-2.1-VRAM"
             - "Z-Image-VRAM"
             - "Image-Master-RAM"
-            - "Gemma4-26B-A4B-RAM-UNCENSORED"
+            - "Muse-Glimmer-30B-VRAM-WISE"
             - "Qwen3.8-27B-VRAM-SMART"
             - "Qwen3.8-27B-VRAM-WISE"
             - "Qwen3.8-27B-VRAM-UNCENSORED"
