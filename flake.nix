@@ -92,6 +92,7 @@
             # "pi-pluto"
             "sh"
             "zsh"
+            "kitty"
             "maintenance"
             "beets"
             "codebook"
@@ -144,6 +145,7 @@
 
             # Agent tools
             nil
+            python3
             # TODO: Use upstream after an update
             (import inputs.nixpkgs-master {inherit system;}).dasel
           ];
